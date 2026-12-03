@@ -1,15 +1,14 @@
 <?php
-require 'conecta.php';
+include 'conecta.php';
 
+// Verifica se o usuário está logado
 if (!isset($_SESSION['email_usuario'])) {
-    header('Location: index.php');
+    header('Location: index.php'); // Redireciona para o login se não estiver logado
     exit;
 }
+
+$email_usuario = $_SESSION['email_usuario'];
 ?>
-<p>Bem-vindo, <?= htmlspecialchars($_SESSION['email_usuario']) ?>!</p>
-<a href="senha.php">Alterar senha</a>
-<a href="excluir_conta.php">Excluir conta</a>
-<a href="sair.php">Sair</a>
 
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -56,7 +55,7 @@ if (!isset($_SESSION['email_usuario'])) {
 
 
 <div class="container mt-5 text-center">
-    <h1>Bem-vindo, <?php echo $email_usuario; ?>!</h1>
+    <h1>Bem-vindo, <?php echo htmlspecialchars($email_usuario); ?>!</h1>
     <p class="lead">Esta é sua página inicial.</p>
 </div>
 
