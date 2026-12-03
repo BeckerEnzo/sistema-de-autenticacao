@@ -15,7 +15,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
         $stmt->execute();
-        header('Location: index.php'); // Redireciona para a página inicial após o cadastro
+        $_SESSION['email_usuario'] = $email_usuario;
+        header('Location: inicio.php'); // Redireciona para a página inicial após o cadastro
         exit;
 
     } catch (PDOException $e) {
