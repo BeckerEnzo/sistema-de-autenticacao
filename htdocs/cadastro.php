@@ -9,6 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Query de inserção
     $sql = "INSERT INTO usuarios (email, senha) VALUES (:email_usuario, :senha_usuario";
     $stmt = $pdo->prepare($sql);
+    $senha_hash = password_hash($senha_usuario, PASSWORD_DEFAULT);
     $stmt->bindParam(':email_usuario', $email_usuario);
     $stmt->bindParam(':senha_usuario', $senha_usuario);
 

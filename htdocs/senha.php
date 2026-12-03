@@ -14,6 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Query para alteração da senha do usuário
     $sql = "UPDATE usuarios SET senha = :nova_senha WHERE email = :email_usuario";
     $stmt = $pdo->prepare($sql);
+    $senha_hash = password_hash($nova_senha, PASSWORD_DEFAULT);
     $stmt->bindParam(':nova_senha', $nova_senha);
     $stmt->bindParam(':email_usuario', $email_usuario);
 

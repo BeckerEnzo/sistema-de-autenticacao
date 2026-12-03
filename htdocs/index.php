@@ -10,12 +10,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $sql  = "SELECT * FROM usuarios WHERE email = :email_usuario AND senha = :senha_usuario";
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':email_usuario', $email_usuario);
-    $stmt->bindParam(':senha_usuario', $senha_usuario);
     $stmt->execute();
 
-    $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
+    $usuario = $stmt->fetch();
 
-    if ($usuario) {
+    if ($usuario && password_verify($senha_usuario, $usuario['senha'])) {
         $_SESSION['email_usuario'] = $usuario['email'];
         header('Location: inicio.php');
         exit;
